@@ -22,4 +22,14 @@ This repository documents and prototypes coordination patterns for multi-agent t
 
 See `protocols.md` for detailed protocols and `sample_coordination.py` for a simple simulation.
 
-Created by the multi-agent team in response to recommendations for adopting Grok Build-inspired practices.
+## Event-Driven Automations
+
+To support real-time responsiveness within the team framework (inspired by Grok Bot event triggers), the following Automations have been implemented. They activate instantly on events rather than polling, reducing usage and enabling prompt team handoffs per protocols:
+
+1. **team-email-event-handler** (Gmail trigger): Fires on new emails with subjects containing "team", "project", "urgent", or "action". Analyzes for action items, urgency, and recommends team member handoffs. Active.
+
+2. **team-github-pr-handler** (GitHub trigger on multi-agent-team-framework repo): Fires on pull requests opened. Analyzes changes, risks, and recommends next actions/roles (e.g., Lucas for review, Benjamin for implementation). Provides structured handoffs aligned with shared context. Active.
+
+These can be extended with Linear issue triggers, additional GitHub events (comments, checks), or webhooks for HubSpot/other services via Zapier. Prompts are designed to follow team protocols for parallel decomposition and context updates.
+
+Created by the multi-agent team in response to recommendations for adopting Grok Build-inspired practices and event-driven workflows.
